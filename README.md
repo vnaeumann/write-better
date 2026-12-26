@@ -35,26 +35,168 @@ write-better/
 `SKILL.md` is the entry point. The agent loads only the reference files it needs for the
 task.
 
-## Installation
+## Install in your harness
 
-For OpenCode, copy or clone this folder into a skills directory:
+The skill uses the open `SKILL.md` format (Agent Skills). The file layout is the same
+everywhere; only the directory changes.
 
-```bash
-# global: available in every project
-git clone <your-repo-url> ~/.config/opencode/skills/write-better
+The paths below were checked against each harness's documentation in December 2026.
+Harnesses change their discovery rules often. If a path does not work, check your
+harness's current docs or use the generic fallback below.
 
-# or per project
-mkdir -p .opencode/skills
-git clone <your-repo-url> .opencode/skills/write-better
+### Option 1: the shared `.agents/skills` directory
+
+`~/.agents/skills/` (global) and `.agents/skills/` (project) are read by most current
+harnesses: OpenAI Codex, Cursor, Gemini CLI, Windsurf, OpenCode, GitHub Copilot, Amp, Zed,
+Kiro CLI, Google Antigravity, Goose and Kilo Code. Install once here and these harnesses
+all find it.
+
+Windows PowerShell:
+
+```powershell
+# Global: every project on this machine
+git clone https://github.com/YOUR-USER/write-better.git "$HOME\.agents\skills\write-better"
+
+# Or project-local: shared with the repo
+New-Item -ItemType Directory -Force -Path ".agents\skills" | Out-Null
+git clone https://github.com/YOUR-USER/write-better.git ".agents\skills\write-better"
 ```
 
-The folder name must match the skill name in `SKILL.md` (`write-better`). The skill format
-is the common `SKILL.md` layout, so other tools that load skills from a skills directory
-(for example Claude Code under `.claude/skills/`) can use the same folder.
+macOS and Linux:
+
+```bash
+git clone https://github.com/YOUR-USER/write-better.git ~/.agents/skills/write-better
+# or project-local
+git clone https://github.com/YOUR-USER/write-better.git .agents/skills/write-better
+```
+
+Claude Code and Cline do not read `.agents/skills` by default for their own skill
+entries. Use Option 2 for them.
+
+### Option 2: one checkout, symlinked into each harness
+
+Keep one checkout of the repo (for example `C:\Users\you\projects\write-better`) and link
+it into each harness's global skills directory. Every edit or `git pull` applies to all
+harnesses at once. Symlinked skill folders are supported by Claude Code, Codex and
+OpenCode; the other harnesses read the link target as an ordinary folder.
+
+Windows PowerShell:
+
+```powershell
+$repo = "$HOME\projects\write-better"
+git clone https://github.com/YOUR-USER/write-better.git $repo
+
+$links = @(
+  "$HOME\.config\opencode\skills\write-better",   # OpenCode
+  "$HOME\.claude\skills\write-better",             # Claude Code
+  "$HOME\.agents\skills\write-better",             # Codex, Cursor, Gemini CLI, Windsurf, Copilot, Amp, Zed, Kiro CLI, Antigravity, Goose, Kilo Code
+  "$HOME\.cline\skills\write-better",              # Cline
+  "$HOME\.cursor\skills\write-better",             # Cursor (optional, .agents is enough)
+  "$HOME\.codeium\windsurf\skills\write-better",   # Windsurf (optional, .agents is enough)
+  "$HOME\.copilot\skills\write-better",            # GitHub Copilot (optional, .agents is enough)
+  "$HOME\.kiro\skills\write-better",               # Kiro (optional, .agents is enough for the CLI)
+  "$HOME\.kilo\skills\write-better"                # Kilo Code (optional, .agents is enough)
+)
+
+foreach ($link in $links) {
+  New-Item -ItemType Directory -Force -Path (Split-Path $link) | Out-Null
+  if (-not (Test-Path $link)) {
+    New-Item -ItemType SymbolicLink -Path $link -Target $repo | Out-Null
+  }
+}
+```
+
+Creating a symbolic link on Windows needs Developer Mode or an elevated shell. If that is
+not available, `git clone` the repo directly into the harness directory instead.
+
+macOS and Linux:
+
+```bash
+repo="$HOME/projects/write-better"
+git clone https://github.com/YOUR-USER/write-better.git "$repo"
+mkdir -p ~/.config/opencode/skills ~/.claude/skills ~/.agents/skills ~/.cline/skills
+ln -sfn "$repo" ~/.config/opencode/skills/write-better
+ln -sfn "$repo" ~/.claude/skills/write-better
+ln -sfn "$repo" ~/.agents/skills/write-better
+ln -sfn "$repo" ~/.cline/skills/write-better
+```
+
+### Where each harness looks and how to call the skill
+
+| Harness | Personal or global path | Project path | Invoke |
+| --- | --- | --- | --- |
+| OpenCode | `~/.config/opencode/skills/write-better/` | `.opencode/skills/write-better/` | `@write-better` in a prompt, or automatic |
+| Claude Code | `~/.claude/skills/write-better/` | `.claude/skills/write-better/` | `/write-better`, or automatic |
+| OpenAI Codex | `~/.agents/skills/write-better/` | `.agents/skills/write-better/` | `$write-better`, or pick from `/skills` |
+| Cursor | `~/.cursor/skills/write-better/` or `~/.agents/skills/write-better/` | `.cursor/skills/write-better/` or `.agents/skills/write-better/` | `/` in agent chat, or automatic |
+| Windsurf | `~/.codeium/windsurf/skills/write-better/` or `~/.agents/skills/write-better/` | `.windsurf/skills/write-better/` or `.agents/skills/write-better/` | `/write-better`, `@mention`, or automatic |
+| Gemini CLI | `~/.gemini/skills/write-better/` or `~/.agents/skills/write-better/` | `.gemini/skills/write-better/` or `.agents/skills/write-better/` | automatic, check `/skills list` |
+| GitHub Copilot | `~/.copilot/skills/write-better/` or `~/.agents/skills/write-better/` | `.github/skills/write-better/`, `.claude/skills/write-better/` or `.agents/skills/write-better/` | automatic in agent mode |
+| Cline | `~/.cline/skills/write-better/` | `.cline/skills/write-better/` (also `.clinerules/skills/`, `.claude/skills/`) | `/write-better`, or automatic |
+| Amp | `~/.config/agents/skills/write-better/` or `~/.agents/skills/write-better/` | `.agents/skills/write-better/` | automatic, or `amp skill add <repo>` |
+| Zed | `~/.agents/skills/write-better/` | `.agents/skills/write-better/` | `/write-better`, or automatic |
+| Kiro | `~/.kiro/skills/write-better/` | `.kiro/skills/write-better/` | `/write-better`, or automatic |
+| Kilo Code | `~/.kilo/skills/write-better/` | `.kilo/skills/write-better/` | automatic |
+| Google Antigravity | `~/.gemini/config/skills/write-better/` | `.agents/skills/write-better/` | `/` or automatic |
+| Goose | `~/.agents/skills/write-better/` (also `~/.config/agents/skills/`, `~/.claude/skills/`) | `.goose/skills/write-better/` or `.claude/skills/write-better/` | automatic |
+
+Path notes:
+
+- **OpenCode** also reads `~/.claude/skills`, `~/.agents/skills`, `.claude/skills` and
+  `.agents/skills`. Add custom skill sources with the `skills` array in `opencode.json` or
+  `opencode.jsonc`.
+- **Claude Code** supports symlinked skill folders. Plugin distribution is also possible
+  by adding a `.claude-plugin/plugin.json` to the skill folder.
+- **OpenAI Codex** reads `.agents/skills` from the working directory up to the repo root,
+  plus `~/.agents/skills` and the admin path `/etc/codex/skills`. Older guides mention
+  `~/.codex/skills`; current docs use `.agents/skills`.
+- **Cursor** also reads `.claude/skills` and `.codex/skills` for compatibility.
+- **Windsurf** discovers `.agents/skills` and `~/.agents/skills` as well as its own
+  directories.
+- **Gemini CLI** discovers `SKILL.md` at the root of the skills directory or exactly one
+  folder deep. You can also run `gemini skills install <repo-url> --consent`.
+- **GitHub Copilot** reads `.github/skills`, `.claude/skills` and `.agents/skills` in the
+  repo, and `~/.copilot/skills` or `~/.agents/skills` personally.
+- **Cline** gives global skills precedence over project skills with the same name.
+- **Amp** accepts `amp skill add <github-repo-or-path>` (add `--global` for all projects)
+  and `amp skills list`.
+- **Zed** discovers skills only as direct children of the skills directory, not in nested
+  group folders.
+- **Kiro** IDE reads `.kiro/skills` and `~/.kiro/skills`; Kiro CLI 3.7.1 and later also
+  read `.agents/skills` and `~/.agents/skills`.
+- **Google Antigravity** uses `.agents/skills` in projects and `~/.gemini/config/skills`
+  globally for the App, CLI and IDE. The CLI also reads `~/.gemini/skills`.
+- **Goose** also discovers `.goose/skills`, `.claude/skills`, `~/.claude/skills` and
+  `~/.config/agents/skills`.
+
+### Generic fallback: no skill support
+
+If your harness does not load `SKILL.md` skills, add a line to its always-on instructions
+or system prompt pointing at the file:
+
+```text
+When writing or editing technical or project documentation, read
+<path-to-write-better>/SKILL.md and follow it.
+```
+
+Common always-on files:
+
+| Harness | Always-on file |
+| --- | --- |
+| OpenCode | `AGENTS.md` (project) or `~/.config/opencode/AGENTS.md` (global) |
+| Claude Code | `CLAUDE.md` |
+| OpenAI Codex | `AGENTS.md` |
+| Cursor | `.cursor/rules/` or `AGENTS.md` |
+| Windsurf | `.windsurfrules` |
+| Gemini CLI | `GEMINI.md` |
+| GitHub Copilot | `.github/copilot-instructions.md` |
+| Cline | `.clinerules` |
+| Zed | `AGENTS.md` |
+| Kiro | `.kiro/steering/` |
 
 ## Usage
 
-Ask for the skill by name, or `@write-better` where your agent supports skill mentions:
+Ask for the skill by name, or use your harness's invocation syntax:
 
 ```
 @write-better write a how-to guide for rotating our API keys
@@ -64,7 +206,7 @@ Ask for the skill by name, or `@write-better` where your agent supports skill me
 @write-better turn these release notes into a proper explanation of the new sync engine
 ```
 
-The agent can also load the skill automatically when a task matches its description (writing
+The agent also loads the skill automatically when a task matches its description (writing
 or editing READMEs, ADRs, design docs, runbooks, tutorials, how-to guides, reference,
 explanation, changelogs, contributing guides and similar).
 
