@@ -213,15 +213,23 @@ leverages modern web technologies to deliver a fluid, secure, and lightweight ex
 ### After
 
 ```markdown
-MWA-Electron opens several WhatsApp Web accounts in one Electron window. Each account runs
-in its own tab with a separate saved session. You can stay signed in to a work number and a
-personal number at the same time. The app saves your tabs on your computer. It also
-includes a lock screen, dark and light themes, auto-replies and a point-of-sale section for
-invoices, inventory and customer records.
+# MWA-Electron
 
-WhatsApp sessions are stored on your computer. If you turn on the Gemini features, the text
-or images you send go to Google's Gemini API. The app uses the API key you enter in
-Settings.
+MWA-Electron opens several WhatsApp Web accounts in one Electron window. Each account
+runs in its own tab with a separate saved *session*. You can stay signed in to a work
+number and a personal number at the same time.
+
+The app also includes:
+
+- a lock screen, dark and light themes and auto-replies
+- a point of sale for invoices, inventory, reports, customers and vendors
+- optional Gemini replies and image generation, using the API key you enter in **Settings**
+
+Sessions are stored on your computer. If you turn on a Gemini feature, the text or image
+you send goes to Google's Gemini API.
+
+MWA-Electron is built on [Electron](https://www.electronjs.org/) and released under the
+[MIT licence](https://github.com/fitri-hy/MWA-Electron/blob/main/LICENSE).
 ```
 
 ### What changed
@@ -232,10 +240,16 @@ Settings.
 - **Facts from the code.** One persistent `<webview>` partition per tab
   (`persist:<tab.id>` in `public/assets/js/electronAPI.js`), tabs saved to `tabs.json`
   (`main.js`), lock screen, dark and light themes, auto-replies and the point-of-sale
-  routes for invoices, inventory and customers (`app.js`).
+  routes for invoices, inventory, reports, customers and vendors (`app.js`).
 - **Removed slop.** "In today's fast-paced digital environment", the 💼 and 🎧 emoji,
   "empowers you to effortlessly", "elegant", "leverages modern web technologies" and
   "fluid, secure, and lightweight".
+- **Chunked the paragraphs.** The opening is now a 3-sentence paragraph, a lead-in line
+  and 3 parallel bullets, then two short paragraphs. Every paragraph carries one idea and
+  has similar weight, and sentences stay short and even.
+- **Formatted with purpose.** Bold marks the **Settings** control the reader must use.
+  Italics mark the defined term *session*. Underlined links point to Electron and the MIT
+  licence, with link text that names the destination. Nothing else is decorated.
 - **Fixed a privacy claim.** The README also says MWA-Electron "never transmits your chats
   or credentials externally", but the app ships a Gemini integration that sends content to
   Google's API. The rewrite says sessions stay on your computer and names the condition

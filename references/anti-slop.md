@@ -16,6 +16,7 @@ every writing or editing task.
 - Word list
 - Formatting tells
 - Content tells
+- Formatting for scanning
 - Before and after studies
 - The positive standard
 - Audience and accuracy
@@ -116,7 +117,7 @@ The full GOV.UK avoid list is in `govuk-style.md`.
 - Emoji in headings, labels or bullets. Remove them.
 - Title Case Or ALL CAPS in headings. Use sentence case.
 - Bold-label bullets on every line ("**Clarity:** ...", "**Speed:** ..."). Write the
-  sentence; bold only interface elements in instructions.
+  sentence. See "Formatting for scanning" for where bold belongs.
 - A bold callout or horizontal rule between every section. Use headings and paragraphs.
 - "Note:", "Tip:", "Pro tip", "Remember:" stacked on ordinary sentences. Only use a
   callout when a warning prevents data loss or harm.
@@ -139,6 +140,61 @@ The full GOV.UK avoid list is in `govuk-style.md`.
   places. State it once, link to it after that.
 - Overpromising scope: "This covers everything you need", "the complete guide". Say what
   the document covers and what it leaves out.
+
+## Formatting for scanning
+
+GOV.UK keeps formatting plain: bold for interface controls, no italics. This house style
+extends it in a few places so long pages stay easy to scan. Use formatting to help the
+reader find things, not to decorate.
+
+### Paragraphs
+
+- One idea per paragraph, usually 2 to 4 sentences and about 40 to 80 words.
+- Give paragraphs in a section similar weight. Do not put a two-line paragraph next to a
+  ten-line wall of text.
+- Keep the flow of sentences steady. Mix short and medium sentences, but do not swing
+  from a three-word fragment to a 30-word chain in one paragraph.
+- Start every paragraph with its point. The first sentence must carry information.
+- Break the paragraph as soon as it becomes a list of three or more things. Use bullets
+  after a lead-in line.
+- Leave a blank line between paragraphs. No bold or italic blocks of text.
+
+### Bold
+
+Use bold in three places only:
+
+- interface controls in instructions: "Select **Save**", "Enter the key in **Settings**"
+- the first mention of a key term the reader must remember, once per page (overview and
+  reference pages only)
+- the header row of a table, when the table has no styling of its own
+
+Never bold whole sentences, emphasis, every bullet lead-in, or headings.
+
+### Italics
+
+Use italics in three places only:
+
+- a term being defined on first use: "a saved *session*"
+- titles of books, papers and reports: *On Writing Well*
+- one short note or caveat on its own line, at most once per page
+
+Never italicise code, commands, file paths, UI labels or passages longer than one
+sentence.
+
+### Underline
+
+- Underline links only. Link text describes the destination: "the [MIT
+  licence](https://github.com/fitri-hy/MWA-Electron/blob/main/LICENSE)".
+- Never underline for emphasis. Where links do not render, give the URL or say where the
+  link goes.
+
+### Lists, headings and tables
+
+- Bullets for three or more parallel items. Numbered steps for a sequence.
+- Make bullets parallel: each starts with the same kind of phrase and covers one item.
+- Headings every 3 to 5 paragraphs on a long page. Sentence case, no full stop.
+- A table when comparing two or more items across two or more attributes. Otherwise use
+  prose or bullets.
 
 ## Before and after studies
 

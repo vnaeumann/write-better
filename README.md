@@ -19,7 +19,7 @@ tutorials use "we"; the skill writes "you" and keeps the collaborative tone.
 
 Two paragraphs from the README of [fitri-hy/MWA-Electron](https://github.com/fitri-hy/MWA-Electron) (MIT), rewritten:
 
-![Before: two paragraphs from the MWA-Electron README with profession emoji and filler. After: the same opening rewritten in plain English with concrete features](assets/before-after.png)
+![Before: two paragraphs from the MWA-Electron README with profession emoji and filler. After: the same opening rewritten in short paragraphs, a bullet list, bold, italics and underlined links](assets/before-after.png)
 
 The worked examples, with what changed, are in [`references/examples.md`](references/examples.md).
 

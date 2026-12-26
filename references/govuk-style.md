@@ -129,15 +129,19 @@ Use the concrete alternative instead of the vague word.
   quotations longer than a few sentences.
 - Use round brackets. Do not write "(s)"; use the plural. Use square brackets for explanatory
   notes in reported speech and for placeholder text.
-- Do not use italics. Use single quotes for a document, scheme or initiative name.
+- GOV.UK avoids italics and uses single quotes for a document, scheme or initiative name.
+  This house style allows italics in three places only: a defined term on first use,
+  titles of works, and one short note. See Formatting for scanning in `anti-slop.md`.
 - Use "and", not "&", except in a company name as it appears on the register.
 - Use one space after a full stop.
 - Hyphenate only when needed to avoid confusion. Hyphenate re- words starting with e
   (re-evaluate), co-ordinate and co-operate; do not hyphenate reuse, reinvent, reorder,
   reopen or email. Use "to" for date and time ranges, not hyphens or dashes.
-- Use bold only for interface elements in instructions that tell the reader what to do
-  (Select **Start**), and use it sparingly. Do not use bold for emphasis; front-load the
-  sentence, use a heading, a bullet list or a callout instead.
+- Use bold for interface elements in instructions that tell the reader what to do
+  (Select **Start**), and use it sparingly. House style also allows bold for the first
+  mention of a key term, once per page. Do not use bold for emphasis; front-load the
+  sentence, use a heading, a bullet list or a callout instead. See Formatting for
+  scanning in `anti-slop.md`.
 - Use code styling for classes, methods and functions; terminal commands; field names and
   values; data types; filenames, extensions, paths and folders; HTML element names; HTTP
   status codes; HTTP methods such as GET and PUT; placeholder variables.

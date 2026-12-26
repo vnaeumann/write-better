@@ -82,8 +82,12 @@ Full rules, avoid lists and formats: `references/govuk-style.md`.
   for an option. No block capitals. No "it may be possible to" or "you may want to".
 - Sentence case for headings and titles. Titles 65 characters or less, no full stop, not a
   question. Summaries 160 characters or less, ending with a full stop.
-- No italics. Single quotes for interface elements and unusual terms; double quotes only
-  for direct quotations. Bold only for interface elements in instructions.
+- Single quotes for interface elements and unusual terms; double quotes only for direct
+  quotations. Bold for interface controls in instructions and a key term on first
+  mention. Italics for a term defined on first use, titles of works, or one short note.
+  Underline links only. Break dense text into paragraphs of 2 to 4 sentences with similar
+  weight, and use bullets for lists of three or more. See Formatting for scanning in
+  `references/anti-slop.md`.
 - Bullets: lead-in line, lower-case start, one sentence each, no semicolon, no full stop
   on the last bullet. Processes use numbered steps ending with full stops.
 - Code style for commands, filenames, paths, fields, values, HTTP methods and status
@@ -148,6 +152,10 @@ Read the files that match the task, not all of them.
 - Dates, times, numbers, money and units follow the GOV.UK formats.
 - Code, paths, commands, headers, status codes and placeholders use code styling.
 - Every word from the avoid lists is replaced with the concrete alternative.
+- Formatting for scanning done: paragraphs of 2 to 4 sentences with similar weight,
+  bullets for three or more items, bold only on UI controls and a key term on first
+  mention, italics only on a defined term, title or one short note, underline only on
+  descriptive links.
 
 ## Attribution
 
