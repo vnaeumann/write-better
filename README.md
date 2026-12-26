@@ -8,8 +8,9 @@ A skill for writing and improving technical and project documentation. It combin
 - **GOV.UK style guides** (secondary): decide the language. The A to Z style guide and the
   Technical A to Z style guide give rules for voice, plain English, punctuation, dates,
   numbers, money, links, titles and technical vocabulary.
-- **Craft notes**: practical advice on audience, accuracy, drafting, editing and feedback
-  from working technical writers.
+- **Anti-slop pass**: removes AI-sounding prose with a word list, before/after studies
+  and an 8-step deslop pass, plus craft notes on audience, accuracy, drafting and
+  feedback from working technical writers.
 
 Where Diátaxis and GOV.UK conflict on language, GOV.UK wins. For example, Diátaxis
 tutorials use "we"; the skill writes "you" and keeps the collaborative tone.
@@ -29,7 +30,7 @@ write-better/
     ├── explanation.md                  # understanding-oriented form
     ├── workflow-and-quality.md         # iterative workflow, functional vs deep quality
     ├── govuk-style.md                  # full GOV.UK language rules and avoid lists
-    └── craft-and-practice.md           # audience, drafting, accuracy, feedback, reading
+    └── anti-slop.md                    # deslop pass, word list, before/after studies, craft
 ```
 
 `SKILL.md` is the entry point. The agent loads only the reference files it needs for the
@@ -204,6 +205,7 @@ Ask for the skill by name, or use your harness's invocation syntax:
 @write-better this tutorial mixes in too much explanation, clean it up
 @write-better write the reference for the payments endpoint
 @write-better turn these release notes into a proper explanation of the new sync engine
+@write-better deslop this README; it reads like an AI wrote it
 ```
 
 The agent also loads the skill automatically when a task matches its description (writing
@@ -216,8 +218,10 @@ explanation, changelogs, contributing guides and similar).
    Does it serve development of a skill (study) or its application (work)?
 2. Load the reference for that form and write or revise to its principles.
 3. Apply the GOV.UK language rules.
-4. Check against the form checklist and the final checklist in `SKILL.md`.
-5. For existing docs, improve one small, complete step at a time.
+4. Run the deslop pass: remove announcing openers and closers, antithesis, significance
+   claims, vague adjectives, metaphor verbs, emoji or question headings and invented facts.
+5. Check against the form checklist and the final checklist in `SKILL.md`.
+6. For existing docs, improve one small, complete step at a time.
 
 ## Sources and attribution
 

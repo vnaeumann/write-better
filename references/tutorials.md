@@ -80,10 +80,12 @@ Do not try to teach by telling. Provide an experience that lets the learner lear
 - "Notice that ... Remember that ... Let us check ..."
 - "You have built a ..." (describe what the learner has accomplished).
 
-## Tutorial vs how-to guide
+## Checklist
 
-A tutorial serves the user at study; a how-to guide serves the user at work. Tutorials
-teach basic competence; how-to guides help an already-competent user complete a task. A
-tutorial can cover advanced material and a how-to guide can cover basic material: the
-difference is the need served, not the difficulty. See `compass-and-map.md` for the full
-comparison.
+- The title and opening say what the learner will accomplish, not "you will learn".
+- A single safe path with no choices, alternatives or digressions.
+- Every step produces a visible result; expected output is shown; likely mistakes are
+  flagged.
+- Explanation is one line plus a link at most.
+- Steps can be repeated, and the tutorial has been tested on a real learner.
+- The differences from a how-to guide are in `compass-and-map.md`.
