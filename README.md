@@ -30,6 +30,7 @@ write-better/
 ├── SKILL.md                            # workflow, compass, summary rules, checklist
 ├── README.md
 ├── LICENSE
+├── THIRD-PARTY-NOTICES.md
 ├── assets/
 │   └── before-after.png                # README image: one 2-paragraph rewrite
 └── references/
@@ -252,6 +253,15 @@ original sources for the full text.
 
 ## License
 
-The original text of this skill is released under CC BY-SA 4.0. Material adapted from
-Diátaxis is © Daniele Procida, CC BY-SA 4.0. Material adapted from GOV.UK guidance is
-© Crown copyright, Open Government Licence v3.0. See `LICENSE`.
+The original work in this repository is released under the MIT License (see `LICENSE`).
+Material adapted from third-party sources keeps its own license:
+
+- Diátaxis-derived references (`compass-and-map.md`, `tutorials.md`, `how-to-guides.md`,
+  `reference.md`, `explanation.md`, `workflow-and-quality.md`, and the Diátaxis summary in
+  `SKILL.md`): © Daniele Procida, CC BY-SA 4.0.
+- GOV.UK-derived references (`govuk-style.md` and the style essentials in `SKILL.md`):
+  © Crown copyright, Open Government Licence v3.0.
+- The quoted "Before" text in Example 3 and the before/after image: fitri-hy/MWA-Electron,
+  MIT License.
+
+See `THIRD-PARTY-NOTICES.md` for the file list and attribution details.
