@@ -55,19 +55,19 @@ Windows PowerShell:
 
 ```powershell
 # Global: every project on this machine
-git clone https://github.com/YOUR-USER/write-better.git "$HOME\.agents\skills\write-better"
+git clone https://github.com/vnaeumann/write-better.git "$HOME\.agents\skills\write-better"
 
 # Or project-local: shared with the repo
 New-Item -ItemType Directory -Force -Path ".agents\skills" | Out-Null
-git clone https://github.com/YOUR-USER/write-better.git ".agents\skills\write-better"
+git clone https://github.com/vnaeumann/write-better.git ".agents\skills\write-better"
 ```
 
 macOS and Linux:
 
 ```bash
-git clone https://github.com/YOUR-USER/write-better.git ~/.agents/skills/write-better
+git clone https://github.com/vnaeumann/write-better.git ~/.agents/skills/write-better
 # or project-local
-git clone https://github.com/YOUR-USER/write-better.git .agents/skills/write-better
+git clone https://github.com/vnaeumann/write-better.git .agents/skills/write-better
 ```
 
 Claude Code and Cline do not read `.agents/skills` by default for their own skill
@@ -84,7 +84,7 @@ Windows PowerShell:
 
 ```powershell
 $repo = "$HOME\projects\write-better"
-git clone https://github.com/YOUR-USER/write-better.git $repo
+git clone https://github.com/vnaeumann/write-better.git $repo
 
 $links = @(
   "$HOME\.config\opencode\skills\write-better",   # OpenCode
@@ -113,7 +113,7 @@ macOS and Linux:
 
 ```bash
 repo="$HOME/projects/write-better"
-git clone https://github.com/YOUR-USER/write-better.git "$repo"
+git clone https://github.com/vnaeumann/write-better.git "$repo"
 mkdir -p ~/.config/opencode/skills ~/.claude/skills ~/.agents/skills ~/.cline/skills
 ln -sfn "$repo" ~/.config/opencode/skills/write-better
 ln -sfn "$repo" ~/.claude/skills/write-better
