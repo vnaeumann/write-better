@@ -1,0 +1,28 @@
+This repository contains original material and material adapted from third-party sources.
+
+1. Original content (workflow, glue text, checklists, craft summaries)
+   License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+   https://creativecommons.org/licenses/by-sa/4.0/
+
+2. Diátaxis-derived content (references/compass-and-map.md, tutorials.md,
+   how-to-guides.md, reference.md, explanation.md, workflow-and-quality.md, and the
+   Diátaxis summary in SKILL.md)
+   Source: https://diataxis.fr/ by Daniele Procida
+   License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+   Changes: condensed and reorganised for agent use.
+   https://creativecommons.org/licenses/by-sa/4.0/
+
+3. GOV.UK-derived content (references/govuk-style.md and style essentials in SKILL.md)
+   Source: GOV.UK content and publishing guidance,
+   https://guidance.publishing.service.gov.uk/writing-to-gov-uk-standards/style-guides/
+   © Crown copyright, licensed under the Open Government Licence v3.0
+   https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+   Changes: condensed and reorganised for agent use.
+
+4. Craft notes (references/craft-and-practice.md)
+   Summary of a public Lobsters discussion:
+   https://lobste.rs/s/ptiq4n/i_want_write_good_documentation_how_do_i
+   Attribution to the participants is given in the source thread.
+
+Redistribution of this repository must preserve the attributions above and the ShareAlike
+terms for Diátaxis-derived material.
