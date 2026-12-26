@@ -30,7 +30,8 @@ write-better/
     ├── explanation.md                  # understanding-oriented form
     ├── workflow-and-quality.md         # iterative workflow, functional vs deep quality
     ├── govuk-style.md                  # full GOV.UK language rules and avoid lists
-    └── anti-slop.md                    # deslop pass, word list, before/after studies, craft
+    ├── anti-slop.md                    # deslop pass, word list, before/after studies, craft
+    └── examples.md                     # 2 worked examples: how-to guide and explanation
 ```
 
 `SKILL.md` is the entry point. The agent loads only the reference files it needs for the

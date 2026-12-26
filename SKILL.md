@@ -126,6 +126,7 @@ Read the files that match the task, not all of them.
 | `references/workflow-and-quality.md` | Improving existing docs; functional and deep quality |
 | `references/govuk-style.md` | Language rules, avoid lists, number, date and money formats, technical vocabulary |
 | `references/anti-slop.md` | Every task: deslop pass, word list, before/after studies, craft notes |
+| `references/examples.md` | Seeing the standards applied end to end: one how-to guide and one explanation, before and after |
 
 ## Final checklist
 
