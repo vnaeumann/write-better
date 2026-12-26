@@ -253,7 +253,12 @@ original sources for the full text.
 
 ## License
 
-The original work in this repository is released under the MIT License (see `LICENSE`).
+The original work in this repository is released under the [MIT + NO CLAUDE License
+(MITNC-1.0)](https://github.com/the-shop/mitnc) (see `LICENSE`). It is a source-available
+license: MIT-style permissions for everyone except Anthropic, PBC and its affiliates.
+GitHub shows it as `Other` / custom license. The package-metadata identifier is
+`LicenseRef-MITNC-1.0`.
+
 Material adapted from third-party sources keeps its own license:
 
 - Diátaxis-derived references (`compass-and-map.md`, `tutorials.md`, `how-to-guides.md`,

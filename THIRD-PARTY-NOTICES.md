@@ -1,7 +1,14 @@
 # Third-party notices
 
-Original work in this repository is licensed under the MIT License (see `LICENSE`).
-Some files adapt third-party material and keep the license of their source.
+Original work in this repository is licensed under the MIT + NO CLAUDE License
+(MITNC-1.0), see `LICENSE`. The canonical license text is at
+https://github.com/the-shop/mitnc. MITNC-1.0 is a source-available license: it grants
+MIT-style permissions to everyone except Anthropic, PBC and its affiliates, and it is not
+an OSI open source license.
+
+Some files adapt third-party material and keep the license of their source. The MITNC-1.0
+terms apply to the original work; where a third-party license grants broader rights for
+its own files, those files remain under that license.
 
 ## Diátaxis
 
@@ -37,8 +44,8 @@ https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 Changes: condensed and reorganised for agent use.
 
 The "Formatting for scanning" house rules in `references/anti-slop.md` and the
-corresponding lines in `SKILL.md` extend the GOV.UK rules and are original MIT-licensed
-work.
+corresponding lines in `SKILL.md` extend the GOV.UK rules and are original work under
+MITNC-1.0.
 
 ## Lobsters discussion
 
