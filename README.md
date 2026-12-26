@@ -15,6 +15,14 @@ A skill for writing and improving technical and project documentation. It combin
 Where Diátaxis and GOV.UK conflict on language, GOV.UK wins. For example, Diátaxis
 tutorials use "we"; the skill writes "you" and keeps the collaborative tone.
 
+## Before and after
+
+Two paragraphs of AI-sloppy prose, rewritten as an explanation:
+
+![Before: AI-sloppy prose about a sync engine queue. After: the same two paragraphs rewritten in plain English with specific numbers and mechanisms](assets/before-after.png)
+
+The full rewrites are in [`references/examples.md`](references/examples.md).
+
 ## Contents
 
 ```
@@ -22,6 +30,8 @@ write-better/
 ├── SKILL.md                            # workflow, compass, summary rules, checklist
 ├── README.md
 ├── LICENSE
+├── assets/
+│   └── before-after.png                # README image: one 2-paragraph rewrite
 └── references/
     ├── compass-and-map.md              # map, compass, form distinctions, foundations
     ├── tutorials.md                    # learning-oriented form
