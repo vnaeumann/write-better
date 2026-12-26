@@ -1,11 +1,11 @@
 # Worked examples: before and after
 
-Two complete documents run through the skill: a how-to guide and an explanation. Each
-shows an AI-sloppy draft and the rewrite, followed by what changed.
+Three examples: a how-to guide and an explanation (fictional samples), and the opening of
+a real README found in the wild. Each shows the draft, the rewrite and what changed.
 
-The sample documents are fictional. The numbers and names show the level of specificity
-the standards ask for. In a real document, every number, command and name must come from
-the code, the config or the user, never from guesswork.
+The first two sample documents are fictional. The numbers and names show the level of
+specificity the standards ask for. In a real document, every number, command and name must
+come from the code, the config or the user, never from guesswork.
 
 ## Example 1: how-to guide
 
@@ -192,3 +192,51 @@ Read more about the sync engine:
   requires idempotent writes.
 - **Gave the trade-off.** The draft claims a queue is simply better. The rewrite explains
   the alternative, why it was rejected and what the queue costs to run.
+
+## Example 3: real README opening (MWA-Electron)
+
+The before text comes from the README of [fitri-hy/MWA-Electron](https://github.com/fitri-hy/MWA-Electron),
+an open-source Electron app published under the MIT License (retrieved 27 December 2026).
+
+### Before
+
+```markdown
+In today's fast-paced digital environment, managing multiple WhatsApp accounts is often a
+necessity, whether you're a 💼 small business owner, 🎧 support agent, or just someone
+juggling personal and professional identities.
+
+**MWA-Electron** empowers you to effortlessly run multiple WhatsApp Web accounts within a
+single, elegant desktop application. Built on [Electron](https://www.electronjs.org/), it
+leverages modern web technologies to deliver a fluid, secure, and lightweight experience.
+```
+
+### After
+
+```markdown
+MWA-Electron opens several WhatsApp Web accounts in one Electron window. Each account runs
+in its own tab with a separate saved session. You can stay signed in to a work number and a
+personal number at the same time. The app saves your tabs on your computer. It also
+includes a lock screen, dark and light themes, auto-replies and a point-of-sale section for
+invoices, inventory and customer records.
+
+WhatsApp sessions are stored on your computer. If you turn on the Gemini features, the text
+or images you send go to Google's Gemini API. The app uses the API key you enter in
+Settings.
+```
+
+### What changed
+
+- **Replaced an audience list with what the app is.** "Whether you're a small business
+  owner, support agent..." told the reader who might care. The rewrite opens with what
+  MWA-Electron does: several WhatsApp Web accounts in one Electron window.
+- **Facts from the code.** One persistent `<webview>` partition per tab
+  (`persist:<tab.id>` in `public/assets/js/electronAPI.js`), tabs saved to `tabs.json`
+  (`main.js`), lock screen, dark and light themes, auto-replies and the point-of-sale
+  routes for invoices, inventory and customers (`app.js`).
+- **Removed slop.** "In today's fast-paced digital environment", the 💼 and 🎧 emoji,
+  "empowers you to effortlessly", "elegant", "leverages modern web technologies" and
+  "fluid, secure, and lightweight".
+- **Fixed a privacy claim.** The README also says MWA-Electron "never transmits your chats
+  or credentials externally", but the app ships a Gemini integration that sends content to
+  Google's API. The rewrite says sessions stay on your computer and names the condition
+  under which data leaves it.

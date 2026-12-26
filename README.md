@@ -17,11 +17,11 @@ tutorials use "we"; the skill writes "you" and keeps the collaborative tone.
 
 ## Before and after
 
-Two paragraphs of AI-sloppy prose, rewritten as an explanation:
+Two paragraphs from the README of [fitri-hy/MWA-Electron](https://github.com/fitri-hy/MWA-Electron) (MIT), rewritten:
 
-![Before: AI-sloppy prose about a sync engine queue. After: the same two paragraphs rewritten in plain English with specific numbers and mechanisms](assets/before-after.png)
+![Before: two paragraphs from the MWA-Electron README with profession emoji and filler. After: the same opening rewritten in plain English with concrete features](assets/before-after.png)
 
-The full rewrites are in [`references/examples.md`](references/examples.md).
+The worked examples, with what changed, are in [`references/examples.md`](references/examples.md).
 
 ## Contents
 
